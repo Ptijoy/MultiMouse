@@ -1,7 +1,7 @@
 ﻿// by Ptijoy
-// MultiSouris 2 - plusieurs souris et claviers sur un seul PC Windows : chaque personne a son curseur,
+// MultiMouse 2 - plusieurs souris et claviers sur un seul PC Windows : chaque personne a son curseur,
 // son clavier et sa fenêtre. Gratuit et libre.
-// Compilation : csc /codepage:65001 /target:winexe /optimize /out:MultiSouris.exe MultiSouris.cs
+// Compilation : csc /codepage:65001 /target:winexe /optimize /out:MultiMouse.exe MultiMouse.cs
 //
 // Architecture (pour la fluidité) :
 //   - fil "Hooks"   : ne fait QUE bloquer l'entrée physique partagée -> jamais ralenti ;
@@ -21,7 +21,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 
-namespace MultiSouris
+namespace MultiMouse
 {
     static class N
     {
@@ -125,7 +125,7 @@ namespace MultiSouris
         static readonly object sync = new object();
         static bool registered;
         [ThreadStatic] static RawWindow creating;
-        const string ClassName = "MultiSourisWnd";
+        const string ClassName = "MultiMouseWnd";
 
         public IntPtr Handle;
 
@@ -274,7 +274,7 @@ namespace MultiSouris
         }
 
         // Les événements physiques sont bloqués ; seuls les nôtres (injectés) passent.
-        // Marque posée sur chaque touche/clic envoyé par MultiSouris (dwExtraInfo), pour savoir quand Windows l'a livré.
+        // Marque posée sur chaque touche/clic envoyé par MultiMouse (dwExtraInfo), pour savoir quand Windows l'a livré.
         public const int Magic = 0x4D534F55;
         public static int SeenOurs;   // nombre de nos touches/clics que Windows a effectivement traités
 
@@ -1310,14 +1310,14 @@ namespace MultiSouris
 
         public MainForm()
         {
-            Text = "MultiSouris";
+            Text = "MultiMouse";
             ClientSize = new Size(440, 760);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             BackColor = Theme.Bg; ForeColor = Theme.Text;
             Font = new Font("Segoe UI", 9.5f);
 
-            var title = new Label { Text = "MultiSouris", Font = new Font("Segoe UI Semibold", 18f), ForeColor = Theme.Text, AutoSize = true, Location = new Point(18, 14) };
+            var title = new Label { Text = "MultiMouse", Font = new Font("Segoe UI Semibold", 18f), ForeColor = Theme.Text, AutoSize = true, Location = new Point(18, 14) };
             var sub = new Label { Text = "Plusieurs personnes sur le même PC, chacune sa souris et son clavier.", ForeColor = Theme.Muted, AutoSize = true, Location = new Point(20, 52) };
             status.SetBounds(20, 80, 400, 22);
             btn.SetBounds(18, 106, 404, 46); btn.Click += (s, e) => engine.Post(Engine.MSG_TOGGLE);
@@ -1412,9 +1412,9 @@ namespace MultiSouris
             try { Process.GetCurrentProcess().PriorityClass = ProcessPriorityClass.High; } catch { }
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            Application.ThreadException += (s, e) => MessageBox.Show(e.Exception.Message, "MultiSouris");
+            Application.ThreadException += (s, e) => MessageBox.Show(e.Exception.Message, "MultiMouse");
 
-            // Verrou de premier plan : au lancement, MultiSouris est au premier plan, donc Windows l'autorise à
+            // Verrou de premier plan : au lancement, MultiMouse est au premier plan, donc Windows l'autorise à
             // mettre ce délai à 0 (= il pourra changer de fenêtre active). Non enregistré : restauré à la fermeture.
             int oldLock = 200000;
             N.SystemParametersInfoGet(0x2000, 0, ref oldLock, 0);                 // SPI_GETFOREGROUNDLOCKTIMEOUT
