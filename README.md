@@ -1,35 +1,38 @@
 # MultiMouse
 
+**English** · [Français](README.fr.md)
+
 *by Ptijoy*
 
-Plusieurs personnes sur le même PC Windows, chacune avec sa souris, son clavier et sa fenêtre.
+Several people on the same Windows PC, each with their own mouse, keyboard and window.
+The interface is in French.
 
-## Utilisation
+## Usage
 
-1. Lancez `MultiMouse.exe` (à compiler, voir ci-dessous).
-2. Bougez chaque souris : chacune devient une personne.
-3. Pour chaque personne, cliquez « Choisir son clavier » puis tapez une touche sur son clavier.
-4. La vitesse du curseur se règle dans la fenêtre.
+1. Run `MultiMouse.exe` (to build, see below).
+2. Move each mouse: each one becomes a person.
+3. For each person, click "Choisir son clavier" (Choose keyboard), then press a key on their keyboard.
+4. The cursor speed is set in the window.
 
-**Arrêt d'urgence, depuis n'importe quel clavier : `Ctrl + Alt + M`.**
+**Emergency stop, from any keyboard: `Ctrl + Alt + M`.**
 
-## Compilation
+## Building
 
 ```
 C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /codepage:65001 /target:winexe /optimize /out:MultiMouse.exe MultiMouse.cs
 ```
 
-## Télécharger
+## Download
 
-Va dans [Releases](https://github.com/Ptijoy/MultiMouse/releases) et prends `MultiMouse.exe` (sans installation) ou `MultiMouse.msi` (installateur).
+Go to [Releases](https://github.com/Ptijoy/MultiMouse/releases) and get `MultiMouse.exe` (no installation) or `MultiMouse.msi` (installer).
 
-## Pas de signature : l'avertissement est normal
+## Not signed: the warning is expected
 
-Les `.exe` et `.msi` de ce projet **ne sont pas signés** (un certificat de signature est payant).
-Windows SmartScreen peut afficher « Windows a protégé votre ordinateur », et certains antivirus
-peuvent signaler un programme non signé et peu téléchargé (faux positif).
+This project's `.exe` and `.msi` files are **not signed** (a signing certificate costs money).
+Windows SmartScreen may show "Windows protected your PC", and some antivirus programs
+may flag an unsigned, rarely downloaded program (false positive).
 
-- SmartScreen : **Informations complémentaires → Exécuter quand même**.
-- Télécharge uniquement depuis la page [Releases](https://github.com/Ptijoy/MultiMouse/releases) de ce dépôt.
-- Pour vérifier un fichier, compare son empreinte : `Get-FileHash .\MultiMouse.exe -Algorithm SHA256`
-- En cas de doute, ne désactive pas ton antivirus : compile toi-même depuis le code source.
+- SmartScreen: **More info → Run anyway**.
+- Only download from this repository's [Releases](https://github.com/Ptijoy/MultiMouse/releases) page.
+- To check a file, compare its hash: `Get-FileHash ./MultiMouse.exe -Algorithm SHA256`
+- If in doubt, do not disable your antivirus: build it yourself from the source code.
